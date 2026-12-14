@@ -38,7 +38,10 @@ jobs:
         with:
           node-version: 22.x
       - name: Instalar LaTeX
+        # O runner traz o repositório apt da Microsoft, que às vezes responde 403 e
+        # derruba o apt-get update. O LaTeX vem só do Ubuntu, então ele sai da lista.
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft*
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends latexmk texlive-xetex \
             texlive-latex-extra texlive-fonts-recommended texlive-lang-portuguese \
