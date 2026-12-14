@@ -14,16 +14,19 @@ jobs:
     env:
       CNLIVRO_PNG: "1"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22.x
       - name: Instalar LaTeX
+        # O runner traz o repositório apt da Microsoft, que às vezes responde 403 e
+        # derruba o apt-get update. O LaTeX vem só do Ubuntu, então ele sai da lista.
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft*
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends latexmk texlive-xetex \
             texlive-latex-extra texlive-fonts-recommended texlive-lang-portuguese \
@@ -35,7 +38,7 @@ jobs:
           pip install -r requirements.txt
       - name: Construir o PDF
         run: scripts/construir_pdf.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: livro-pdf
           path: exports/*.pdf
