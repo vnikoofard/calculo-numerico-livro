@@ -68,12 +68,22 @@
 % imagens sem legenda) como um \includegraphics no início de um parágrafo, sem
 % centralizar. Fora de um float (figure/table, que já tem \centering), toda
 % imagem que começa um parágrafo vira um parágrafo centralizado.
+% Figuras largas (vários painéis lado a lado, largura maior que 2,2 vezes a
+% altura) ocupam a largura toda do texto: com a largura padrão do MyST (70 %)
+% os rótulos ficariam pequenos demais.
 \makeatletter
 \let\cn@includegraphics\includegraphics
+\newsavebox{\cn@caixa}
+\newcommand{\cn@imagem}[2]{%
+  \sbox{\cn@caixa}{\cn@includegraphics{#2}}%
+  \ifdim\wd\cn@caixa>2.2\ht\cn@caixa
+    \cn@includegraphics[width=\linewidth]{#2}%
+  \else \cn@includegraphics[ #1]{#2}%
+  \fi}
 \renewcommand{\includegraphics}[2][]{%
   \ifvmode
     \ifdefined\@captype \cn@includegraphics[ #1]{#2}%
-    \else {\centering\cn@includegraphics[ #1]{#2}\par}%
+    \else {\centering\cn@imagem{#1}{#2}\par}%
     \fi
   \else \cn@includegraphics[ #1]{#2}%
   \fi}
