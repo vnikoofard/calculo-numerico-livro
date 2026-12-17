@@ -1,0 +1,296 @@
+/* ==========================================================================
+   Estilo do site do livro (tema book-theme do MyST), ligado em myst.yml
+   por site.options.style. Quase tudo aqui é da página inicial (livro/index.md),
+   cujos blocos têm classes "cn-...". A paleta é a da capa (scripts/figura_capa.py).
+   ========================================================================== */
+
+:root {
+  --cn-fundo: #0b1724;
+  --cn-fundo-2: #12243a;
+  --cn-creme: #f3eee4;
+  --cn-creme-2: #faf7f1;
+  --cn-ambar: #f2b544;
+  --cn-ambar-escuro: #b07a12;
+  --cn-ciano: #5bd1e0;
+  --cn-cinza: #8fa3b5;
+  --cn-texto: #1d2733;
+  --cn-borda: #e4dccd;
+}
+
+/* ---- Página inicial: o conteúdo usa a largura toda ----------------------- */
+.cn-hero,
+.cn-numeros,
+.cn-secao,
+.cn-passos,
+.cn-parte,
+.cn-capitulos,
+.cn-formas {
+  grid-column: page-start / page-end;
+}
+
+/* ---- Hero ----------------------------------------------------------------- */
+.cn-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 3.5rem 3rem 3rem;
+  margin: 0 0 0;
+  border-radius: 18px 18px 0 0;
+  color: var(--cn-creme);
+  background:
+    radial-gradient(circle at 85% 10%, rgba(91, 209, 224, 0.16) 0, rgba(91, 209, 224, 0) 45%),
+    radial-gradient(rgba(91, 209, 224, 0.22) 1px, transparent 1.2px) 0 0 / 14px 14px,
+    var(--cn-fundo);
+}
+.cn-hero-texto > p:first-child {
+  /* rótulo acima do título */
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cn-ambar);
+  margin: 0 0 1.2rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid var(--cn-ambar);
+  display: inline-block;
+}
+.cn-titulo { margin: 0 0 1.4rem; }
+.cn-titulo p {
+  margin: 0;
+  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--cn-creme);
+}
+.cn-titulo p + p {
+  color: var(--cn-ambar);
+  font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+  letter-spacing: -0.01em;
+  margin-top: 0.3rem;
+}
+.cn-hero-texto > p {
+  color: var(--cn-creme);
+  font-size: 1.12rem;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+.cn-hero-texto > p em {
+  font-family: Georgia, 'Source Serif 4', serif;
+  font-size: 1.22rem;
+}
+.cn-hero-texto > p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+}
+.cn-hero-texto > p:last-child a {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid rgba(243, 238, 228, 0.55);
+  color: var(--cn-creme);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.cn-hero-texto > p:last-child a[href$="como-usar"] {
+  background: var(--cn-ambar);
+  border-color: var(--cn-ambar);
+  color: var(--cn-fundo);
+}
+.cn-hero-texto > p:last-child a:hover { transform: translateY(-2px); background: rgba(243, 238, 228, 0.1); }
+.cn-hero-texto > p:last-child a[href$="como-usar"]:hover { background: #ffc75c; }
+.cn-hero-texto > p:last-child .link-icon { display: none; }
+.cn-hero-capa img {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  border-radius: 6px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transform: perspective(1400px) rotateY(-9deg) rotateX(2deg);
+  transition: transform 0.4s ease;
+}
+.cn-hero-capa img:hover { transform: perspective(1400px) rotateY(0deg); }
+.cn-hero-capa figure,
+.cn-hero-capa p { margin: 0; }
+
+/* ---- Faixa de números ------------------------------------------------------ */
+.cn-numeros {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.8rem 2rem;
+  margin: 0 0 3.5rem;
+  background: var(--cn-creme);
+  border-top: 4px solid var(--cn-ambar);
+  border-radius: 0 0 18px 18px;
+  text-align: center;
+}
+.cn-numeros > div p { margin: 0; color: #4a5a6a; font-size: 0.92rem; line-height: 1.35; }
+.cn-numeros > div p:first-child strong {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--cn-fundo);
+  line-height: 1.1;
+}
+
+/* ---- Seções ---------------------------------------------------------------- */
+.cn-secao { margin: 3rem 0 1.2rem; }
+.cn-secao > p:first-child,
+.cn-duas-colunas > div:first-child > p:first-child {
+  /* rótulo da seção */
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cn-ambar-escuro);
+  margin-bottom: 0.3rem;
+}
+.cn-secao h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.01em; margin-top: 0.2rem; }
+.cn-duas-colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 3rem;
+}
+.cn-duas-colunas blockquote {
+  border-left: 4px solid var(--cn-ambar);
+  font-family: Georgia, 'Source Serif 4', serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  padding-left: 1.2rem;
+  margin: 0.6rem 0 1.4rem;
+}
+.cn-duas-colunas > div:last-child {
+  background: var(--cn-creme-2);
+  border: 1px solid var(--cn-borda);
+  border-radius: 14px;
+  padding: 0.4rem 1.6rem 1rem;
+}
+.cn-duas-colunas h3 { margin-top: 1.2rem; font-size: 1.15rem; }
+
+/* ---- Os quatro passos ------------------------------------------------------ */
+.cn-passos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin: 1rem 0 1.5rem;
+}
+.cn-passos > div {
+  background: #fff;
+  border: 1px solid var(--cn-borda);
+  border-top: 4px solid var(--cn-ambar);
+  border-radius: 12px;
+  padding: 1.2rem 1.3rem;
+  box-shadow: 0 6px 18px rgba(11, 23, 36, 0.06);
+}
+.cn-passos > div > p:first-child {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--cn-ambar);
+  margin: 0;
+  line-height: 1;
+}
+.cn-passos h3 { margin: 0.6rem 0 0.4rem; font-size: 1.2rem; }
+.cn-passos > div > p { font-size: 0.95rem; }
+.cn-passos > div > p:last-child { color: #50616f; font-size: 0.9rem; border-top: 1px dashed var(--cn-borda); padding-top: 0.6rem; }
+
+/* ---- Sumário: partes e cartões dos capítulos ------------------------------- */
+.cn-parte {
+  margin: 2.2rem 0 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--cn-borda);
+  font-size: 1.05rem;
+  color: #50616f;
+}
+.cn-parte strong { color: var(--cn-ambar-escuro); letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.85rem; }
+.cn-capitulos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.1rem;
+}
+.cn-capitulo {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--cn-borda);
+  border-radius: 12px;
+  padding: 1.1rem 1.3rem 1.2rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cn-capitulo:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(11, 23, 36, 0.1); }
+.cn-capitulo > p:first-child {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cn-ambar-escuro);
+  margin: 0;
+}
+.cn-capitulo h3 { margin: 0.35rem 0 0.5rem; font-size: 1.12rem; line-height: 1.3; }
+.cn-capitulo h3 a { display: none; }
+.cn-capitulo > p { font-size: 0.93rem; margin: 0 0 0.8rem; color: #3a4754; }
+.cn-capitulo > p:last-child { margin-top: auto; margin-bottom: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cn-capitulo > p:last-child a {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--cn-fundo);
+  color: var(--cn-fundo);
+}
+.cn-capitulo > p:last-child a:first-child { background: var(--cn-fundo); color: var(--cn-creme); }
+.cn-capitulo > p:last-child a:hover { background: var(--cn-ambar); border-color: var(--cn-ambar); color: var(--cn-fundo); }
+
+/* ---- Formas de ler --------------------------------------------------------- */
+.cn-formas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+.cn-formas > div {
+  background: var(--cn-creme-2);
+  border: 1px solid var(--cn-borda);
+  border-radius: 12px;
+  padding: 0.3rem 1.2rem 0.8rem;
+  font-size: 0.93rem;
+}
+.cn-formas h3 { font-size: 1.05rem; margin-top: 0.9rem; }
+
+/* ---- Autor e citação ------------------------------------------------------- */
+.cn-autor img { margin-top: 1rem; border-radius: 12px; width: 100%; max-width: 860px; height: auto; }
+.cn-secao pre { font-size: 0.82rem; }
+.cn-secao pre, .cn-secao pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---- Tema escuro ----------------------------------------------------------- */
+html.dark .cn-passos > div,
+html.dark .cn-capitulo { background: #16202b; border-color: #2b3a4a; }
+html.dark .cn-capitulo > p,
+html.dark .cn-passos > div > p:last-child { color: #c4ced8; }
+html.dark .cn-capitulo > p:last-child a { border-color: var(--cn-creme); color: var(--cn-creme); }
+html.dark .cn-capitulo > p:last-child a:first-child { background: var(--cn-creme); color: var(--cn-fundo); }
+html.dark .cn-duas-colunas > div:last-child,
+html.dark .cn-formas > div { background: #16202b; border-color: #2b3a4a; }
+html.dark .cn-parte { border-color: #2b3a4a; color: #c4ced8; }
+
+/* ---- Telas estreitas ------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .cn-passos, .cn-formas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .cn-hero { grid-template-columns: 1fr; padding: 2.2rem 1.4rem; gap: 2rem; }
+  .cn-hero-capa img { max-width: 280px; transform: none; }
+  .cn-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cn-duas-colunas, .cn-passos, .cn-formas { grid-template-columns: 1fr; }
+}
+
+/* ---- Cabeçalho do tema no celular: o título longo empurrava os botões
+   para fora da tela; ele passa a quebrar em duas linhas, menor. ---------- */
+@media (max-width: 640px) {
+  .myst-home-link span { font-size: 0.85rem; line-height: 1.15; display: block; max-width: 11rem; }
+}

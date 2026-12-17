@@ -162,8 +162,14 @@
 \author{[# for author in doc.authors #][-author.name-][# if not loop.last #] \and [# endif #][# endfor #]}
 \date{}
 
+% Capa (scripts/figura_capa.py gera latex/livro/capa.pdf)
+\usepackage{pdfpages}
+
 \begin{document}
 \frontmatter
+\includepdf[pages=1,fitpaper=false]{capa.pdf}
+% verso da capa em branco, sem cabeçalho nem número
+\thispagestyle{empty}\null\newpage
 \maketitle
 \tableofcontents
 \mainmatter

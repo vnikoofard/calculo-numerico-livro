@@ -8,6 +8,10 @@
   <a href="https://vnikoofard.github.io/calculo-numerico-livro/calculo-numerico.pdf"><b>📄 Baixar o PDF</b></a>
 </p>
 
+<p align="center">
+  <img src="livro/figuras/capa.png" alt="Capa do livro Cálculo Numérico na era dos agentes" width="320">
+</p>
+
 # Cálculo Numérico na era dos agentes
 
 *Métodos numéricos para engenharia, com Python e agentes de IA*
