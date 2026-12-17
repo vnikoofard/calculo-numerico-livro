@@ -21,7 +21,7 @@ jobs:
       - name: Instalar dependências
         # PyTorch só para CPU: o pacote padrão traz as bibliotecas CUDA (vários GB).
         run: |
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt
       - name: Testes do pacote cnlivro
         run: pytest -q

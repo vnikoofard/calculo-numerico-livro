@@ -71,5 +71,8 @@ site:
   options:
     # Texto no canto superior esquerdo (sem ele, o tema mostra "Made with MyST")
     logo_text: Cálculo Numérico na era dos agentes
+    # Visual da página inicial (capa, cartões dos capítulos); ver livro/estilo.css
+    style: livro/estilo.css
+    favicon: livro/figuras/favicon.png
     folders: true
     hide_footer_links: false

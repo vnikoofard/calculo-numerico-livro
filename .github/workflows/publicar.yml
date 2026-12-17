@@ -49,7 +49,7 @@ jobs:
       - name: Instalar dependências
         # PyTorch só para CPU: o pacote padrão traz as bibliotecas CUDA (vários GB).
         run: |
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt
       - name: Construir o PDF
         run: scripts/construir_pdf.sh
@@ -78,7 +78,7 @@ jobs:
       - name: Instalar dependências
         # PyTorch só para CPU: o pacote padrão traz as bibliotecas CUDA (vários GB).
         run: |
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt
       - name: Construir o site (executando os notebooks)
         run: jupyter book build --html --execute

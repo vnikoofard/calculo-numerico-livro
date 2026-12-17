@@ -29,3 +29,7 @@ packages:
   - longtable
   - framed
   - caption
+  - pdfpages
+files:
+  - template.tex
+  - capa.pdf
