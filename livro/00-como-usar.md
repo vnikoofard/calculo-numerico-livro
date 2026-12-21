@@ -53,7 +53,7 @@ Todo código numérico, escrito por você ou por um agente, passa por estes test
 | 3 | **Ordem de convergência medida**: gráfico log-log do erro | método implementado de forma errada, mesmo com resultado certo | Newton com a derivada errada (cap. 3) |
 | 4 | **Comparação com biblioteca**: SciPy, NumPy | erros sutis e casos difíceis | fator de atrito contra o `brentq` (cap. 3) |
 | 5 | **Casos limite**: zero, valores enormes, entradas inválidas | divisões por zero, overflow, perda de precisão | variância com média grande (cap. 2) |
-| 6 | **Invariantes físicas**: conservação de massa, energia, simetria | modelos ou discretizações inconsistentes | balanço de energia (caps. 1 e 13) |
+| 6 | **Invariantes físicas**: conservação de massa, energia, simetria | modelos ou discretizações inconsistentes | balanço de energia (caps. 12 e 13) |
 
 ## Erros típicos de código gerado por IA
 

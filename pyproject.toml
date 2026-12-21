@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cnlivro"
-version = "0.1.0"
+version = "1.0.0"
 description = "Funções de apoio e estilo gráfico do livro Cálculo Numérico na era dos agentes"
 readme = "README.md"
 requires-python = ">=3.11"

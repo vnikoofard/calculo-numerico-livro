@@ -21,4 +21,4 @@ desempenho   medição de tempo, dispositivo do PyTorch, algoritmo de Thomas (um
 O apêndice C traz uma referência rápida de todas as funções, com os equivalentes no NumPy, no SciPy e no PyTorch.
 """
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
